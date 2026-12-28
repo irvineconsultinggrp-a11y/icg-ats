@@ -11,6 +11,7 @@ export type CoffeeChatMember = {
   bio: string;
   interests: string[];
   photo: string;
+  photoPosition?: "top" | "center";
 };
 
 /** Static ICG member directory for the applicant coffee chat scheduler. */
@@ -58,6 +59,7 @@ export const COFFEE_CHAT_MEMBERS: CoffeeChatMember[] = [
     bio: "Ask Maxwell about his experience as an ICG member.",
     interests: [],
     photo: "/images/headshots/Maxwell.webp",
+    photoPosition: "center",
   },
   {
     id: "megan-sinaga",

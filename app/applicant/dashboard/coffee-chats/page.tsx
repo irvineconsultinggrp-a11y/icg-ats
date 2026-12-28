@@ -112,7 +112,8 @@ function MemberCard({
               fill
               sizes="120px"
               loading="lazy"
-              className="object-cover object-top group-hover/card:scale-105 transition-transform duration-200"
+              className="object-cover group-hover/card:scale-105 transition-transform duration-200"
+              style={{ objectPosition: member.photoPosition ?? "top" }}
               onError={() => setImgError(true)}
             />
           ) : (
@@ -210,7 +211,8 @@ function ProfileModal({
                 alt={member.name}
                 fill
                 sizes="200px"
-                className="object-cover object-top"
+                className="object-cover"
+                style={{ objectPosition: member.photoPosition ?? "top" }}
                 onError={() => setImgError(true)}
               />
             ) : (
