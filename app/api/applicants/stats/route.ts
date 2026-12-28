@@ -1,3 +1,4 @@
+import { ACTIVE_POSITION } from "@/lib/positions";
 import { NextResponse } from "next/server";
 
 import { requireOfficer } from "@/lib/auth/session";
@@ -54,7 +55,7 @@ async function countWhere(
   admin: ReturnType<typeof createAdminClient>,
   filters: Record<string, string>,
 ): Promise<number> {
-  let query = admin.from("applicants").select("id", { count: "exact", head: true });
+  let query = admin.from("applicants").select("id", { count: "exact", head: true }).eq("position", ACTIVE_POSITION);
   for (const [column, value] of Object.entries(filters)) {
     query = query.eq(column, value);
   }
@@ -68,7 +69,7 @@ async function countPendingCoffeeChatRequests(
 ): Promise<number> {
   const { count, error } = await admin
     .from("coffee_chat_requests")
-    .select("id", { count: "exact", head: true })
+    .select("id", { count: "exact", head: true }).gte("created_at", "2026-12-28T08:00:00Z")
     .eq("status", "pending");
   if (error) throw error;
   return count ?? 0;
@@ -136,7 +137,7 @@ export async function GET() {
       countWhere(admin, { app_status: "rejected" }),
       admin
         .from("applicants")
-        .select("id, first_name, last_name, created_at")
+        .select("id, first_name, last_name, created_at").eq("position", ACTIVE_POSITION)
         .order("created_at", { ascending: false })
         .limit(5),
       roundBreakdown(admin, "gi_status", { app_status: "advanced" }),

@@ -1,3 +1,4 @@
+import { ACTIVE_POSITION } from "@/lib/positions";
 import { NextResponse } from "next/server";
 import {
   getTransactionalTemplate,
@@ -26,7 +27,7 @@ export async function GET(request: Request) {
   const admin = createAdminClient();
   const { data: row, error } = await admin
     .from("applicants")
-    .select("first_name, last_name, email")
+    .select("first_name, last_name, email").eq("position", ACTIVE_POSITION)
     .eq("id", applicantId)
     .maybeSingle();
 

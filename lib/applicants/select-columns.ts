@@ -1,7 +1,7 @@
 /** Columns for officer list/table views — omit large text/json fields. */
 
 export const APPLICANT_LIST_COLUMNS =
-  "id, first_name, last_name, email, grad_year, majors, gpa, position, created_at, app_status, notes";
+  "id, first_name, last_name, email, grad_year, majors, gpa, position, created_at, app_status, coffee_chat, notes";
 
 /** Individual Round 1 (reuses gi_* columns). */
 export const APPLICANT_ROUND1_COLUMNS =

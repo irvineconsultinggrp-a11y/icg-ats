@@ -28,7 +28,7 @@ export type InterviewScheduleRoundConfig = {
 export const ROUND_1_INTERVIEW_SCHEDULE: InterviewScheduleRoundConfig = {
   round: 1,
   title: "Round 1 interview schedule",
-  subtitle: `Saturday, October 3rd · ${ROOM_COUNT} rooms · 9 AM–6 PM`,
+  subtitle: `Saturday, January 9th · ${ROOM_COUNT} rooms · 9 AM–6 PM`,
   scheduleDay: ROUND_1_SCHEDULE_DAY,
   slots: buildRound1InterviewDaySlots(),
   hoursLabel: "9:00 AM – 6:00 PM",
@@ -41,7 +41,7 @@ export const ROUND_1_INTERVIEW_SCHEDULE: InterviewScheduleRoundConfig = {
 export const ROUND_2_INTERVIEW_SCHEDULE: InterviewScheduleRoundConfig = {
   round: 2,
   title: "Round 2 interview schedule",
-  subtitle: `Sunday, October 4th · ${ROOM_COUNT} rooms · 9 AM–3 PM`,
+  subtitle: `Sunday, January 10th · ${ROOM_COUNT} rooms · 9 AM–3 PM`,
   scheduleDay: ROUND_2_SCHEDULE_DAY,
   slots: buildRound2InterviewDaySlots(),
   hoursLabel: "9:00 AM – 3:00 PM",

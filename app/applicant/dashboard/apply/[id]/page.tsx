@@ -5,9 +5,32 @@ import { useState, useRef, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { hydrateFormFromRow } from "@/lib/applicants/form";
 import { buildSlotId, GROUP_INTERVIEW_DAYS } from "@/lib/group-interview/sessions";
-import { canApplyToPosition, formatPositionTitle, getPositionById } from "@/lib/positions";
+import { DEADLINE, CUTOFF, ACTIVE_POSITION, canApplyToPosition, formatPositionTitle, getPositionById } from "@/lib/positions";
 import type { ApplicantRow } from "@/lib/types/database";
 import { createClient } from "@/utils/supabase/client";
+
+function DeadlineTimer({ onClose }: { onClose: (value: boolean) => void }) {
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => {
+    function tick() {
+      const time = Date.now();
+      setNow(time);
+      if (time >= CUTOFF) {
+        onClose(true);
+        clearInterval(timer);
+      }
+    }
+    const timer = setInterval(tick, 1000);
+    tick();
+    return () => clearInterval(timer);
+  }, [onClose]);
+  if (now === null) return null;
+  const seconds = Math.max(0, Math.ceil((DEADLINE - now) / 1000));
+  return <span role="timer" className="block text-lg font-semibold text-[#061c2a] tabular-nums">
+    {seconds ? `${Math.floor(seconds / 86400)}d ${Math.floor(seconds / 3600) % 24}h ${Math.floor(seconds / 60) % 60}m ${seconds % 60}s remaining`
+      : now >= CUTOFF ? "Applications closed" : "Deadline reached"}
+  </span>;
+}
 
 // --- Icons ---
 
@@ -138,6 +161,7 @@ export default function ApplicationForm() {
 
   const [linkedinUrl, setLinkedinUrl] = useState("");
   const [commitments, setCommitments] = useState("");
+  const [coffeeChat, setCoffeeChat] = useState("");
   const [infoSession, setInfoSession] = useState("");
   const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [dragOver, setDragOver] = useState(false);
@@ -183,6 +207,7 @@ export default function ApplicationForm() {
           setMinors(hydrated.minors);
           setLinkedinUrl(hydrated.linkedinUrl);
           setCommitments(hydrated.commitments);
+          setCoffeeChat(hydrated.coffeeChat);
           setInfoSession(hydrated.infoSession);
           setSelectedSlots(hydrated.selectedSlots);
           if (hydrated.existingResumePath) {
@@ -219,6 +244,7 @@ export default function ApplicationForm() {
     formData.set("minors", minors);
     formData.set("linkedinUrl", linkedinUrl);
     formData.set("commitments", commitments);
+    formData.set("coffeeChat", coffeeChat);
     formData.set("infoSession", infoSession);
     formData.set("availableSlots", JSON.stringify(Array.from(selectedSlots)));
     if (resumeFile) {
@@ -353,7 +379,8 @@ export default function ApplicationForm() {
             <p className="text-lg font-medium leading-7 text-[#a1a1aa]">{positionTitle}</p>
             {position && (
               <p className="text-sm text-[#6b7280]">
-                Deadline: {position.closeDate}
+                Winter 2027 deadline: {position.closeDate}
+                {positionId === ACTIVE_POSITION && <DeadlineTimer onClose={setReadOnly} />}
                 {readOnly && isEditMode && " — editing is closed"}
               </p>
             )}
@@ -473,6 +500,10 @@ export default function ApplicationForm() {
                   <TextArea id="commitments" placeholder="Start typing ..." value={commitments} onChange={setCommitments} rows={3} />
                 </div>
 
+                <div className="flex flex-col gap-1.5">
+                  <FieldLabel htmlFor="coffeeChat">Did you have a coffee chat with anyone in ICG? If so, who?</FieldLabel>
+                  <TextArea id="coffeeChat" placeholder="Enter names or No" value={coffeeChat} onChange={setCoffeeChat} rows={2} />
+                </div>
                 <div className="flex flex-col gap-1.5">
                   <FieldLabel htmlFor="infoSession">Did you attend the information session</FieldLabel>
                   <div className="relative">

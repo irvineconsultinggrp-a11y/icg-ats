@@ -159,7 +159,7 @@ export default function OfficerDashboardHome() {
       <div className="px-4 sm:px-6 lg:px-8 py-6 sm:py-8 max-w-5xl flex flex-col gap-6 sm:gap-8">
         {/* Header */}
         <div>
-          <p className="text-sm text-[#6b7280] font-medium">Fall 2026 Recruitment</p>
+          <p className="text-sm text-[#6b7280] font-medium">Winter 2027 Recruitment</p>
           <h1 className="text-2xl font-bold text-[#061c2a] mt-0.5">Officer Dashboard</h1>
           <p className="text-sm text-[#6b7280] mt-1">Welcome back. Here&apos;s what&apos;s happening across the recruitment pipeline.</p>
         </div>

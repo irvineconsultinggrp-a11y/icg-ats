@@ -1,3 +1,4 @@
+import { ACTIVE_POSITION } from "@/lib/positions";
 import {
   buildAssignmentId,
   INTERVIEW_ROOMS,
@@ -65,7 +66,7 @@ export async function resolveCampaignRecipients(
   if (req.campaign === "bbq") {
     const { data, error } = await admin
       .from("applicants")
-      .select("id, email, first_name, last_name, gi_session_id, r2_session_id, social_status")
+      .select("id, email, first_name, last_name, gi_session_id, r2_session_id, social_status").eq("position", ACTIVE_POSITION)
       .eq("social_status", "accepted")
       .order("last_name", { ascending: true });
 
@@ -101,7 +102,7 @@ export async function resolveCampaignRecipients(
 
   const { data, error } = await admin
     .from("applicants")
-    .select("id, email, first_name, last_name, gi_session_id, r2_session_id, social_status")
+    .select("id, email, first_name, last_name, gi_session_id, r2_session_id, social_status").eq("position", ACTIVE_POSITION)
     .not(sessionColumn, "is", null);
 
   if (error) return { recipients: [], error: error.message };

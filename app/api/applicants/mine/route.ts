@@ -1,3 +1,4 @@
+import { ACTIVE_POSITION } from "@/lib/positions";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { requireApplicant } from "@/lib/auth/session";
@@ -16,6 +17,9 @@ export async function GET(request: Request) {
   const cookieStore = await cookies();
   const supabase = createClient(cookieStore);
 
+  if (position && position !== ACTIVE_POSITION) {
+    return NextResponse.json({ data: null, canEdit: false });
+  }
   if (position) {
     const { data, error } = await supabase
       .from("applicants")
@@ -37,7 +41,7 @@ export async function GET(request: Request) {
 
   const { data, error } = await supabase
     .from("applicants")
-    .select(APPLICANT_MINE_LIST_COLUMNS)
+    .select(APPLICANT_MINE_LIST_COLUMNS).eq("position", ACTIVE_POSITION)
     .eq("user_id", user.id)
     .order("created_at", { ascending: false });
 

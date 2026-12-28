@@ -60,7 +60,7 @@ export default function BbqSocialPage() {
       <div className="px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col gap-6 max-w-4xl">
         <div className="flex items-start justify-between flex-wrap gap-4">
           <div>
-            <p className="text-sm text-[#6b7280] font-medium">Fall 2026 Recruitment</p>
+            <p className="text-sm text-[#6b7280] font-medium">Winter 2027 Recruitment</p>
             <h1 className="text-2xl font-bold text-[#061c2a] mt-0.5">BBQ Social</h1>
             <p className="text-sm text-[#6b7280] mt-1">
               Everyone accepted to the BBQ social night — a no-technicals event. Accept applicants from Round 2.

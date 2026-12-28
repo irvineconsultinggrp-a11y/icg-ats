@@ -1,3 +1,4 @@
+import { ACTIVE_POSITION } from "@/lib/positions";
 import type { TransactionalEmailId } from "@/lib/email/transactional-templates";
 import { createAdminClient } from "@/utils/supabase/admin";
 
@@ -14,7 +15,8 @@ export async function fetchLatestTransactionalEmailSend(input: {
   const admin = createAdminClient();
   const { data, error } = await admin
     .from("applicant_email_sends")
-    .select("sent_at, template_id, provider_message_id")
+    .select("sent_at, template_id, provider_message_id, applicants!inner(position)")
+    .eq("applicants.position", ACTIVE_POSITION)
     .eq("applicant_id", input.applicantId)
     .eq("template_id", input.templateId)
     .order("sent_at", { ascending: false })

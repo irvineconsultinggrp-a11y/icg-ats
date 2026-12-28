@@ -258,12 +258,12 @@ export function RoundBoard({
 
         <div className="flex items-start justify-between flex-wrap gap-4">
           <div>
-            <p className="text-sm text-[#6b7280] font-medium">Fall 2026 Recruitment</p>
+            <p className="text-sm text-[#6b7280] font-medium">Winter 2027 Recruitment</p>
             <h1 className="text-xl sm:text-2xl font-bold text-[#061c2a] mt-0.5">{title}</h1>
             <p className="text-sm text-[#6b7280] mt-1">{subtitle}</p>
             {round === 1 && (
               <p className="text-xs text-[#6b7280] mt-2 max-w-2xl">
-                After the group interview on Oct 3, score each 1-on-1 here. When they are ready for Round 2,
+                After the group interview on Jan 9, score each 1-on-1 here. When they are ready for Round 2,
                 use <span className="font-medium text-[#374151]">Advance to Round 2</span> — then schedule
                 them on{" "}
                 <a href="/officer/dashboard/interview-schedule" className="text-[#061c2a] underline">
@@ -274,7 +274,7 @@ export function RoundBoard({
             )}
             {round === 2 && (
               <p className="text-xs text-[#6b7280] mt-2 max-w-2xl">
-                Applicants land here after you advance them from Round 1. Schedule Oct 4 interviews first if
+                Applicants land here after you advance them from Round 1. Schedule Jan 10 interviews first if
                 needed, then score and accept strong candidates to the BBQ Social.
               </p>
             )}
@@ -462,7 +462,7 @@ export function RoundBoard({
                 <div className="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-900 flex flex-col gap-2">
                   <p className="font-medium">In Round 2 pipeline</p>
                   <p className="text-xs text-green-800">
-                    Next: assign a room/time on Oct 4, then continue in Round 2.
+                    Next: assign a room/time on Jan 10, then continue in Round 2.
                   </p>
                   <div className="flex flex-wrap gap-2 pt-1">
                     <a
@@ -522,7 +522,7 @@ export function RoundBoard({
                   <div className="rounded-lg border border-[#e4e4e7] bg-[#f9fafb] p-3 flex flex-col gap-2">
                     <p className="text-xs text-[#374151]">
                       {round === 1
-                        ? `Move ${selected.firstName} ${selected.lastName} to Round 2? They will show under Passed to Round 2, Interview Schedule (Oct 4), and Round 2.`
+                        ? `Move ${selected.firstName} ${selected.lastName} to Round 2? They will show under Passed to Round 2, Interview Schedule (Jan 10), and Round 2.`
                         : `Accept ${selected.firstName} ${selected.lastName} to the BBQ Social?`}
                     </p>
                     <div className="flex gap-2">

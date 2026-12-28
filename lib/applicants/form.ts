@@ -22,6 +22,7 @@ export type ParsedApplicationForm = {
   careerGoals: string | null;
   linkedinUrl: string | null;
   commitments: string | null;
+  coffeeChat: string | null;
   infoSession: string | null;
   availableSlots: unknown;
   resumeFile: File | null;
@@ -89,6 +90,7 @@ export function parseApplicationFormData(formData: FormData): ParsedApplicationF
     careerGoals: nullIfEmpty(String(formData.get("careerGoals") ?? "")),
     linkedinUrl: nullIfEmpty(String(formData.get("linkedinUrl") ?? "")),
     commitments: nullIfEmpty(String(formData.get("commitments") ?? "")),
+    coffeeChat: nullIfEmpty(String(formData.get("coffeeChat") ?? "")),
     infoSession: nullIfEmpty(String(formData.get("infoSession") ?? "")),
     availableSlots,
     resumeFile,
@@ -109,6 +111,7 @@ export function formToRow(parsed: ParsedApplicationForm, userId: string) {
     career_goals: parsed.careerGoals,
     linkedin_url: parsed.linkedinUrl,
     commitments: parsed.commitments,
+    coffee_chat: parsed.coffeeChat,
     info_session: parsed.infoSession,
     available_slots: parsed.availableSlots,
   };
@@ -165,6 +168,7 @@ export function hydrateFormFromRow(row: ApplicantRow) {
     careerGoals: row.career_goals ?? "",
     linkedinUrl: row.linkedin_url ?? "",
     commitments: row.commitments ?? "",
+    coffeeChat: row.coffee_chat ?? "",
     infoSession: row.info_session ?? "",
     selectedSlots: new Set(slots),
     existingResumePath: row.resume_path,

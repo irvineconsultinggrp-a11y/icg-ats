@@ -69,6 +69,7 @@ type Application = {
   lastName: string;
   email: string;
   year: number;
+  coffeeChat: string;
   major: string;
   gpa: string;
   position: string;
@@ -84,6 +85,7 @@ function rowToApplication(row: ApplicantRow): Application {
     lastName: row.last_name,
     email: row.email,
     year: row.grad_year ?? 0,
+    coffeeChat: row.coffee_chat || "Unanswered",
     major: row.majors ?? "—",
     gpa: row.gpa ?? "—",
     position: row.position,
@@ -164,6 +166,7 @@ function DetailPanel({
           {[
             { label: "Year",      value: `Year ${applicant.year}` },
             { label: "GPA",       value: applicant.gpa },
+            { label: "Coffee chats", value: applicant.coffeeChat },
             { label: "Major",     value: applicant.major },
             { label: "Position",  value: applicant.position },
             { label: "Submitted", value: applicant.submittedAt },
@@ -460,7 +463,7 @@ export default function ApplicationsPage() {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <h1 className="text-xl sm:text-2xl font-bold text-[#061c2a]">Applications</h1>
-            <p className="text-sm text-[#6b7280] mt-1">Fall 2026 · Junior Associate</p>
+            <p className="text-sm text-[#6b7280] mt-1">Winter 2027 · Junior Associate</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">

@@ -28,7 +28,7 @@ export function InterviewScheduleTabs() {
               : "border-transparent text-[#6b7280] hover:text-[#111827]"
           }`}
         >
-          Round 1 · Oct 3
+          Round 1 · Jan 9
         </button>
         <button
           type="button"
@@ -39,7 +39,7 @@ export function InterviewScheduleTabs() {
               : "border-transparent text-[#6b7280] hover:text-[#111827]"
           }`}
         >
-          Round 2 · Oct 4
+          Round 2 · Jan 10
         </button>
       </div>
       {tab === "round-1" ? (

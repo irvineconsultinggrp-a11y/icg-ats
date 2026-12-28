@@ -1,3 +1,4 @@
+import { ACTIVE_POSITION } from "@/lib/positions";
 import { NextResponse } from "next/server";
 import { requireOfficer } from "@/lib/auth/session";
 import { createAdminClient } from "@/utils/supabase/admin";
@@ -12,7 +13,7 @@ export async function GET() {
   const admin = createAdminClient();
   const { data, error } = await admin
     .from("applicant_notes")
-    .select("applicant_id, signal")
+    .select("applicant_id, signal, applicants!inner(position)").eq("applicants.position", ACTIVE_POSITION)
     .not("signal", "is", null);
 
   if (error) {

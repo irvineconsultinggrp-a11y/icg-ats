@@ -1,3 +1,4 @@
+import { ACTIVE_POSITION } from "@/lib/positions";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import {
@@ -38,7 +39,7 @@ export async function GET(request: Request) {
   const admin = createAdminClient();
   const columns = selectColumnsForPipeline(pipeline);
 
-  let query = admin.from("applicants").select(columns, { count: "exact" });
+  let query = admin.from("applicants").select(columns, { count: "exact" }).eq("position", ACTIVE_POSITION);
   if (pipeline === "interview-schedule" || pipeline === "round-1") {
     query = query.eq("app_status", "advanced");
   } else if (pipeline === "interview-schedule-round-2") {

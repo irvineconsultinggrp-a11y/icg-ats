@@ -1,3 +1,4 @@
+import { ACTIVE_POSITION } from "@/lib/positions";
 import { NextResponse } from "next/server";
 import { isNotesModerator } from "@/lib/auth/notes-moderator";
 import { requireOfficer } from "@/lib/auth/session";
@@ -32,7 +33,7 @@ export async function PATCH(request: Request, context: RouteContext) {
   const admin = createAdminClient();
   const { data: existing } = await admin
     .from("applicant_notes")
-    .select("id, author_user_id, applicant_id")
+    .select("id, author_user_id, applicant_id, applicants!inner(position)").eq("applicants.position", ACTIVE_POSITION)
     .eq("id", noteId)
     .eq("applicant_id", id)
     .maybeSingle();
@@ -99,7 +100,7 @@ export async function DELETE(_request: Request, context: RouteContext) {
   const admin = createAdminClient();
   const { data: existing } = await admin
     .from("applicant_notes")
-    .select("id, author_user_id")
+    .select("id, author_user_id, applicants!inner(position)").eq("applicants.position", ACTIVE_POSITION)
     .eq("id", noteId)
     .eq("applicant_id", id)
     .maybeSingle();

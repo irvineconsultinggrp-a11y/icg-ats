@@ -1,28 +1,21 @@
-import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { requireApplicant } from "@/lib/auth/session";
-import { createClient } from "@/utils/supabase/server";
+import { COFFEE_CHAT_MEMBERS } from "@/lib/officers/directory-members";
+import { bookingOpen } from "@/lib/booking";
 
-/** Public officer directory for applicants (browse + coffee chat requests). */
 export async function GET() {
   const gate = await requireApplicant();
   if ("response" in gate) return gate.response;
 
-  const cookieStore = await cookies();
-  const supabase = createClient(cookieStore);
-
-  const { data, error } = await supabase
-    .from("officers")
-    .select(
-      "id, name, email, role, category, avatar_url, class_year, hobbies, calendly_link",
-    )
-    .order("category", { ascending: true })
-    .order("name", { ascending: true });
-
-  if (error) {
-    console.error("[officers/directory GET]", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
-  }
-
-  return NextResponse.json({ data: data ?? [] });
+  const data = COFFEE_CHAT_MEMBERS.map(member => ({
+    id: member.id,
+    name: member.name,
+    role: member.role,
+    category: member.category,
+    avatar_url: member.photo,
+    class_year: member.graduationYear,
+    hobbies: member.interests.join(", "),
+    calendly_link: bookingOpen() ? `/api/coffee-chats/${member.id}` : null,
+  }));
+  return NextResponse.json({ data });
 }

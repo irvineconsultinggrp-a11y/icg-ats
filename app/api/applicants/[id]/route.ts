@@ -1,3 +1,4 @@
+import { ACTIVE_POSITION } from "@/lib/positions";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import {
@@ -32,7 +33,7 @@ export async function GET(_request: Request, context: RouteContext) {
   const role = roleFromUser(user);
   const { data: row, error } = await supabase
     .from("applicants")
-    .select("*")
+    .select("*").eq("position", ACTIVE_POSITION)
     .eq("id", id)
     .maybeSingle();
 
@@ -88,7 +89,7 @@ export async function PATCH(request: Request, context: RouteContext) {
   const role = roleFromUser(user);
   const { data: row, error: fetchError } = await supabase
     .from("applicants")
-    .select("*")
+    .select("*").eq("position", ACTIVE_POSITION)
     .eq("id", id)
     .maybeSingle();
 
@@ -180,6 +181,7 @@ export async function PATCH(request: Request, context: RouteContext) {
   const { data, error } = await admin
     .from("applicants")
     .update(parsed.patch)
+    .eq("position", ACTIVE_POSITION)
     .eq("id", id)
     .select("*")
     .maybeSingle();

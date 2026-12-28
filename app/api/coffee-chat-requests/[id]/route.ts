@@ -31,7 +31,7 @@ export async function PATCH(request: Request, context: RouteContext) {
     const { data, error } = await admin
       .from("coffee_chat_requests")
       .update({ status: body.status, updated_at: new Date().toISOString() })
-      .eq("id", id)
+      .gte("created_at", "2026-12-28T08:00:00Z").eq("id", id)
       .select("*")
       .maybeSingle();
 
@@ -57,7 +57,7 @@ export async function PATCH(request: Request, context: RouteContext) {
   const { data, error } = await supabase
     .from("coffee_chat_requests")
     .update({ status: "canceled", updated_at: new Date().toISOString() })
-    .eq("id", id)
+    .gte("created_at", "2026-12-28T08:00:00Z").eq("id", id)
     .eq("applicant_user_id", applicantGate.user.id)
     .select("*")
     .maybeSingle();

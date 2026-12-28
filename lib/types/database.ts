@@ -21,6 +21,7 @@ export type ApplicantRow = {
   career_goals: string | null;
   linkedin_url: string | null;
   commitments: string | null;
+  coffee_chat: string | null;
   info_session: string | null;
   available_slots: unknown;
   app_status: string;

@@ -1,3 +1,4 @@
+import { ACTIVE_POSITION } from "@/lib/positions";
 import { cookies } from "next/headers";
 
 import { NextResponse } from "next/server";
@@ -56,7 +57,7 @@ export async function GET(_request: Request, context: RouteContext) {
 
     .from("applicants")
 
-    .select("user_id, resume_path")
+    .select("user_id, resume_path").eq("position", ACTIVE_POSITION)
 
     .eq("id", id)
 

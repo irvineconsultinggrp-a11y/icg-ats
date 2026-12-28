@@ -31,15 +31,15 @@ const TEMPLATES: Record<TransactionalEmailId, TransactionalEmailMeta> = {
     description: "Confirm receipt of application",
     subject: "Your ICG Application Has Been Received",
     html: `<p>Dear <strong>{{firstName}}</strong>,</p>
-<p>Thank you for applying to <strong>Irvine Consulting Group (ICG)</strong> for the <strong>Junior Associate</strong> position for <strong>Fall 2026</strong>.</p>
-<p>We have successfully received your application and our team will be reviewing it shortly. You can expect to hear back from us regarding next steps within the next <strong>1 to 2 weeks</strong>.</p>
+<p>Thank you for applying to <strong>Irvine Consulting Group (ICG)</strong> for the <strong>Junior Associate</strong> position for <strong>Winter 2027</strong>.</p>
+<p>We have successfully received your application and our team will be reviewing it shortly. Round 1 interviews are by invitation on January 9, 2027.</p>
 <p>In the meantime, if you have any questions, feel free to reach out by replying to this email.</p>
 <p>We appreciate your interest in ICG and look forward to learning more about you!</p>`,
     text: `Dear {{firstName}},
 
-Thank you for applying to Irvine Consulting Group (ICG) for the Junior Associate position for Fall 2026.
+Thank you for applying to Irvine Consulting Group (ICG) for the Junior Associate position for Winter 2027.
 
-We have successfully received your application and our team will be reviewing it shortly. You can expect to hear back from us regarding next steps within the next 1 to 2 weeks.
+We have successfully received your application and our team will be reviewing it shortly. Round 1 interviews are by invitation on January 9, 2027.
 
 In the meantime, if you have any questions, feel free to reach out by replying to this email.
 
@@ -160,7 +160,7 @@ Thank you again for your interest in ICG.`,
     description: "Extend membership offer",
     subject: "Welcome to ICG! Offer of Membership",
     html: `<p>Dear <strong>{{firstName}}</strong>,</p>
-<p>On behalf of the entire <strong>Irvine Consulting Group (ICG)</strong> team, we are absolutely thrilled to offer you a position as a <strong>Junior Associate</strong> for the <strong>Fall 2026</strong> term!</p>
+<p>On behalf of the entire <strong>Irvine Consulting Group (ICG)</strong> team, we are absolutely thrilled to offer you a position as a <strong>Junior Associate</strong> for the <strong>Winter 2027</strong> term!</p>
 <p>Your performance throughout the recruitment process truly stood out, and we are confident you will be a tremendous asset to our team.</p>
 <p><strong>Next Steps</strong></p>
 <ul>
@@ -171,7 +171,7 @@ Thank you again for your interest in ICG.`,
 <p>We cannot wait to have you on the team. <strong>Welcome to ICG!</strong></p>`,
     text: `Dear {{firstName}},
 
-On behalf of the entire Irvine Consulting Group (ICG) team, we are absolutely thrilled to offer you a position as a Junior Associate for the Fall 2026 term!
+On behalf of the entire Irvine Consulting Group (ICG) team, we are absolutely thrilled to offer you a position as a Junior Associate for the Winter 2027 term!
 
 Next Steps
 - Please confirm your acceptance by replying to this email by [Acceptance Deadline]

@@ -30,12 +30,12 @@ const ROUND_1_AFTERNOON_SLOTS = [
   ROUND_1_LAST_INTERVIEW_TIME_BLOCK,
 ] as const;
 
-/** Round 1 (Oct 3): 9:00 AM–6:00 PM interviews, excluding 12:00–1:00 (lunch). */
+/** Round 1 (Jan 9): 9:00 AM–6:00 PM interviews, excluding 12:00–1:00 (lunch). */
 export function buildRound1InterviewDaySlots(): string[] {
   return [...ROUND_1_MORNING_SLOTS, ...ROUND_1_AFTERNOON_SLOTS];
 }
 
-/** Round 2 (Oct 4): 9:00 AM–3:00 PM, excluding lunch. */
+/** Round 2 (Jan 10): 9:00 AM–3:00 PM, excluding lunch. */
 export function buildRound2InterviewDaySlots(): string[] {
   return [
     "9:00AM - 10:00AM",
@@ -48,14 +48,14 @@ export function buildRound2InterviewDaySlots(): string[] {
 
 export const LUNCH_BREAK_LABEL = "12:00PM - 1:00PM (Lunch — no interviews)";
 
-/** Fall 2026: R1 Sat Oct 3, R2 Sun Oct 4. */
+/** Winter 2027: R1 Sat Jan 9, R2 Sun Jan 10. */
 export const GROUP_INTERVIEW_DAYS: GroupInterviewDay[] = [
   {
-    date: "Saturday, October 3rd",
+    date: "Saturday, January 9th",
     slots: buildRound1InterviewDaySlots(),
   },
   {
-    date: "Sunday, October 4th",
+    date: "Sunday, January 10th",
     slots: buildRound2InterviewDaySlots(),
   },
 ];
@@ -73,7 +73,7 @@ export const INTERVIEW_ROOMS = [
 
 export type InterviewRoom = (typeof INTERVIEW_ROOMS)[number];
 
-/** Fall 2026 Round 1 (Sat Oct 3) physical spaces — order matches Room 1–5. */
+/** Winter 2027 Round 1 (Sat Jan 9) physical spaces — order matches Room 1–5. */
 export const INTERVIEW_ROOM_CSL: Record<InterviewRoom, string> = {
   "Room 1": "CSL 5",
   "Room 2": "CSL 7",

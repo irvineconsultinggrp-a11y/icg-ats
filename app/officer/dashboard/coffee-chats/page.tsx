@@ -257,7 +257,7 @@ export default function CoffeeChatsPage() {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <h1 className="text-xl sm:text-2xl font-bold text-[#061c2a]">Coffee Chats</h1>
-            <p className="text-sm text-[#6b7280] mt-1">Fall 2026 · Junior Associate</p>
+            <p className="text-sm text-[#6b7280] mt-1">Winter 2027 · Junior Associate</p>
           </div>
 
           <div className="flex items-center gap-3">

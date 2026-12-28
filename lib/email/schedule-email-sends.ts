@@ -1,3 +1,4 @@
+import { ACTIVE_POSITION } from "@/lib/positions";
 import {
   buildAssignmentId,
   interviewRoomEmailLabel,
@@ -89,8 +90,9 @@ export async function fetchScheduleEmailSends(
   const { data, error } = await admin
     .from("interview_schedule_email_sends")
     .select(
-      "id, applicant_id, campaign, assignment_id, schedule_date, time_block, room, sent_at",
+      "id, applicant_id, campaign, assignment_id, schedule_date, time_block, room, sent_at, applicants!inner(position)",
     )
+    .eq("applicants.position", ACTIVE_POSITION)
     .eq("campaign", campaign)
     .order("sent_at", { ascending: false });
 

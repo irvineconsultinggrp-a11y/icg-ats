@@ -7,7 +7,7 @@ import {
   type CoffeeChatMember,
 } from "@/lib/officers/directory-members";
 import { useDebouncedValue } from "@/lib/hooks/useDebouncedValue";
-import { resolveCoffeeChatCalendlyUrl } from "@/lib/calendly";
+import { bookingOpen } from "@/lib/booking";
 
 // ─── Icons ────────────────────────────────────────────────────────────────────
 
@@ -87,7 +87,7 @@ function MemberCard({
 }: {
   member: Member;
   onLearnMore: (m: Member) => void;
-  onChat: (m: Member) => void;
+  onChat?: (m: Member) => void;
   index: number;
 }) {
   const [imgError, setImgError] = useState(false);
@@ -143,10 +143,11 @@ function MemberCard({
         </button>
         <button
           type="button"
-          onClick={() => onChat(member)}
+          disabled={!onChat}
+          onClick={() => onChat?.(member)}
           className="flex-1 h-10 bg-[#061c2a] rounded-lg text-sm font-medium text-white hover:bg-[#0d2f47] transition-colors"
         >
-          Chat
+          {onChat ? "Chat" : "Locked"}
         </button>
       </div>
     </div>
@@ -164,7 +165,7 @@ function ProfileModal({
   member: Member;
   onClose: () => void;
   onTagSearch?: (tag: string) => void;
-  onChat: (m: Member) => void;
+  onChat?: (m: Member) => void;
 }) {
   const [imgError, setImgError] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -269,10 +270,11 @@ function ProfileModal({
 
             <button
               type="button"
-              onClick={() => onChat(member)}
+              disabled={!onChat}
+              onClick={() => onChat?.(member)}
               className="flex items-center justify-center gap-2 h-11 w-full bg-[#061c2a] text-white text-sm font-medium rounded-lg hover:bg-[#0d2f47] transition-colors mt-auto"
             >
-              Chat
+              {onChat ? "Chat" : "Locked"}
             </button>
           </div>
         </div>
@@ -287,7 +289,7 @@ const TABS = [
   { key: "all", label: "All Members", icon: <UserCircleIcon /> },
   { key: "executive", label: "Executives", icon: <BriefcaseIcon /> },
   { key: "director", label: "Directors", icon: <MegaphoneIcon /> },
-  { key: "member", label: "Consultants", icon: <UsersIcon /> },
+  { key: "member", label: "Members", icon: <UsersIcon /> },
 ] as const;
 
 type TabKey = (typeof TABS)[number]["key"];
@@ -304,13 +306,17 @@ export default function CoffeeChatsPage() {
   const [notice, setNotice] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
 
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const refresh = () => setOpen(bookingOpen());
+    refresh();
+    const timer = setInterval(refresh, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
   function handleRequestChat(member: Member) {
-    const url = resolveCoffeeChatCalendlyUrl(member.calendly);
-    if (url) {
-      window.open(url, "_blank", "noopener,noreferrer");
-      return;
-    }
-    setNotice(`${member.name.split(" ")[0]}'s scheduling link isn't set up yet — check back soon!`);
+    if (!bookingOpen()) return setNotice("Booking is locked.");
+    window.open(`/api/coffee-chats/${member.id}`, "_blank", "noopener,noreferrer");
   }
 
   useEffect(() => {
@@ -405,7 +411,8 @@ export default function CoffeeChatsPage() {
           </div>
 
           <div className="flex items-baseline justify-between">
-            <h1 className="font-bold text-[18px] leading-7 text-black">Coffee Chat Scheduler</h1>
+            <h1 className="font-bold text-[18px] leading-7 text-black">Winter 2027 Coffee Chat Scheduler</h1>
+            <p className="text-sm">{open ? "Book by January 6 at 11:59 PM PT." : "Booking locked · December 29 – January 6 PT"}</p>
             <p className="text-sm text-[#6b7280]">
               {search || activeTab !== "all"
                 ? `${filtered.length} of ${MEMBERS.length} members`
@@ -455,7 +462,7 @@ export default function CoffeeChatsPage() {
                   member={member}
                   index={index}
                   onLearnMore={setSelectedMember}
-                  onChat={handleRequestChat}
+                  onChat={open ? handleRequestChat : undefined}
                 />
               ))}
             </div>
@@ -467,7 +474,7 @@ export default function CoffeeChatsPage() {
         <ProfileModal
           member={selectedMember}
           onClose={() => setSelectedMember(null)}
-          onChat={handleRequestChat}
+          onChat={open ? handleRequestChat : undefined}
           onTagSearch={(tag) => {
             setSearch(tag);
             setActiveTab("all");

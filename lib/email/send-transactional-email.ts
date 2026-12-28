@@ -1,3 +1,4 @@
+import { ACTIVE_POSITION } from "@/lib/positions";
 import { sendEmail } from "@/lib/email/send-email";
 import { logTransactionalEmailSend } from "@/lib/email/log-transactional-email";
 import {
@@ -20,7 +21,7 @@ export async function sendTransactionalEmailToApplicant(input: {
   const admin = createAdminClient();
   const { data: row, error: fetchError } = await admin
     .from("applicants")
-    .select("id, first_name, last_name, email")
+    .select("id, first_name, last_name, email").eq("position", ACTIVE_POSITION)
     .eq("id", input.applicantId)
     .maybeSingle();
 

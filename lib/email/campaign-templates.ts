@@ -72,7 +72,7 @@ We strongly recommend an in-person interview so our team can get to know you bet
   bbq: {
     label: "BBQ Social invitation",
     roundLabel: "BBQ Social",
-    subject: "You're invited: ICG Fall 2026 BBQ Social",
+    subject: "You're invited: ICG Winter 2027 BBQ Social",
     text: `Hi {{firstName}},
 
 Congratulations! You've been invited to the ICG BBQ Social, a casual evening with the team (no technical interviews).

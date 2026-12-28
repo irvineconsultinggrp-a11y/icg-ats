@@ -274,7 +274,7 @@ export function BatchEmailCampaignModal({
                         setSlotId(e.target.value);
                         setPreview(null);
                       }}
-                      placeholder="Saturday, October 3rd::9:00AM - 10:00AM"
+                      placeholder="Saturday, January 9th::9:00AM - 10:00AM"
                       className="h-9 rounded-lg border border-[#d4d4d8] px-3 text-sm font-mono text-xs"
                     />
                   )}

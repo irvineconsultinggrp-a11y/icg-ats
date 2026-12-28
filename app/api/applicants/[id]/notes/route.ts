@@ -1,3 +1,4 @@
+import { ACTIVE_POSITION } from "@/lib/positions";
 import { NextResponse } from "next/server";
 import { isNotesModerator } from "@/lib/auth/notes-moderator";
 import { requireOfficer } from "@/lib/auth/session";
@@ -39,7 +40,7 @@ export async function GET(_request: Request, context: RouteContext) {
   const admin = createAdminClient();
   const { data, error } = await admin
     .from("applicant_notes")
-    .select(NOTE_COLUMNS)
+    .select(`${NOTE_COLUMNS}, applicants!inner(position)`).eq("applicants.position", ACTIVE_POSITION)
     .eq("applicant_id", id)
     .order("updated_at", { ascending: false });
 
@@ -94,7 +95,7 @@ export async function POST(request: Request, context: RouteContext) {
   // Guard against a note on a non-existent applicant.
   const { data: applicant } = await admin
     .from("applicants")
-    .select("id")
+    .select("id").eq("position", ACTIVE_POSITION)
     .eq("id", id)
     .maybeSingle();
   if (!applicant) {
